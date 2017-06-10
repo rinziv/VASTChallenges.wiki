@@ -1,2 +1,5 @@
-Welcome to the VASTChallenges wiki!
+# Welcome to the VASTChallenges wiki!
 This repository collects sketches and practices over data available from previous challenges
+
+### Data Import
+* Loading data into a SQLite database (link)
