@@ -19,7 +19,7 @@ sqlite> delete from movements where ts="Timestamp";
 Convert the `ts` field from `text` to `datetime` using date and time functions from SQLite. We create a new table with the new set of columns. We change the format of `ts` field to add padding zero to month, to match standard formatting for timestamps.
 
 ```SQL
-sqlite> create table movs as select id, datetime(replace(ts,'-6-','-06-')) as ts, x, y from movements ;
+sqlite> create table movs as select id, datetime(replace(ts,'-6-','-06-')) as ts, x, y, tag from movements ;
 sqlite> drop table movements;
 sqlite> VACUUM;
 ```
