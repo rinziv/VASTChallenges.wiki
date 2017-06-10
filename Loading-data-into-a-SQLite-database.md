@@ -23,3 +23,10 @@ sqlite> create table movs as select id, datetime(replace(ts,'-6-','-06-')) as ts
 sqlite> drop table movements;
 sqlite> VACUUM;
 ```
+Create indexes on the table to improve efficiency on the access to the data
+
+```
+sqlite> .indices
+sqlite> create index if not exists idx_movs_id on movs(id);
+sqlite> create index if not exists idx_movs_ts on movs(ts);
+```
