@@ -19,14 +19,14 @@ sqlite> delete from movements where ts="Timestamp";
 Convert the `ts` field from `text` to `datetime` using date and time functions from SQLite. We create a new table with the new set of columns. We change the format of `ts` field to add padding zero to month, to match standard formatting for timestamps.
 
 ```SQL
-sqlite> create table movs as select id, datetime(replace(ts,'-6-','-06-')) as ts, x, y, tag from movements ;
-sqlite> drop table movements;
+sqlite> create table callrecords as select f, t, datetime(substr(dt, 1,4)||'-'||substr(dt,5,2)||'-'||substr(dt,7,2)||' '||substr(dt,10,2)||':'||substr(dt,11,2)||':00') as ts, duration, cid from calls;
+sqlite> drop table calls;
 sqlite> VACUUM;
 ```
 Create indexes on the table to improve efficiency on the access to the data
 
 ```
 sqlite> .indices
-sqlite> create index if not exists idx_movs_id on movs(id);
-sqlite> create index if not exists idx_movs_ts on movs(ts);
+sqlite> create index if not exists idx_calls_f on callrecords(f);
+sqlite> create index if not exists idx_calls_t on callrecords(t);
 ```
