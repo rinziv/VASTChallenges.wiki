@@ -16,7 +16,7 @@ All the rows are mapped to the corresponding ordinal column. We should remove th
 ```SQL
 sqlite> delete from movements where ts="Timestamp";
 ```
-Convert the `ts` field from `text` to `datetime` using date and time functions from SQLite. We create a new table with the new set of columns. We change the format of `ts` field to add padding zero to month, to match standard formatting for timestamps.
+Convert the `dt` field from `text` to `datetime` using string concatenation and date time functions from SQLite. We create a new table with the new set of columns. We change the format of `dt` field to add separators for year, month, day, hour and minutes, to match standard formatting for timestamps.
 
 ```SQL
 sqlite> create table callrecords as select f, t, datetime(substr(dt, 1,4)||'-'||substr(dt,5,2)||'-'||substr(dt,7,2)||' '||substr(dt,10,2)||':'||substr(dt,11,2)||':00') as ts, duration, cid from calls;
